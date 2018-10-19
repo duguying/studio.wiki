@@ -1,8 +1,12 @@
-# 安装
+## 接口介绍
 
-## 查询应用状态
+前缀 `/api/v1`
 
-GET `/api/app/state`
+## 安装
+
+### 查询应用状态
+
+GET `/app/state`
 
 **response**
 
@@ -18,9 +22,9 @@ state | 含义
 0     | 未安装
 1     | 已安装
 
-## 安装应用
+### 安装应用
 
-POST `/api/app/install`
+POST `/app/install`
 
 **request**
 
@@ -58,11 +62,11 @@ db_password | 否 | mysql 数据库密码
 
 用户请求安装应用接口后，应用安装完成会自动重启
 
-# 用户
+## 用户
 
-## 用户登录
+### 用户登录
 
-POST `/api/user_login`
+POST `/user_login`
 
 **request**
 
@@ -87,9 +91,9 @@ cookie
 [sid] --> 0cde1aaa8bb2b5f202c58371bbca9e50
 ```
 
-## 用户登出
+### 用户登出
 
-POST `/api/admin/user_logout`
+POST `/admin/user_logout`
 
 **request(login require)**
 
@@ -103,21 +107,21 @@ POST `/api/admin/user_logout`
 }
 ```
 
-## 用户名占用匹配
+### 用户名占用匹配
 
-GET `/api/username_check?username=test`
+GET `/username_check?username=test`
 
 名称 | 是否必须 | 含义
 ----|---------|-------
 username | 是 | 待匹配的用户名
 
-## 用户找回密码
+### 用户找回密码
 
-POST `/api/user_get_password`
+POST `/user_get_password`
 
-## 用户注册
+### 用户注册
 
-POST `/api/register`
+POST `/register`
 
 **request**
 
@@ -145,17 +149,39 @@ phone | 否 | 手机
 }
 ```
 
-# 文章
+## 文章
 
-## 添加文章草稿
+### 添加文章草稿
 
-## 发布草稿文章
+POST `/article`
 
-## 修改文章
+**request**
 
-## 文章列表
+```json
+{
+    "title": "this is a title",
+    "content": "this is article content",
+    "status": 0
+}
+```
 
-## 获取文章
+### 发布草稿文章
 
-## 删除文章
+PUT `/article/publish/:id`
+
+### 修改文章
+
+PUT `/article/modify/:id`
+
+### 文章列表
+
+GET `/article/list`
+
+### 获取文章
+
+GET `/article/:id`
+
+### 删除文章
+
+DELETE `/article/:id`
 
